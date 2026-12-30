@@ -2662,3 +2662,58 @@ button,.coral-button,.primary-button,.button-primary{
  .project-preview h3,.card h3{font-size:18px!important}
  .eyebrow,.banner-kicker{font-size:10px!important}
 }
+
+
+/* NEXORA CURSOR REWORK — visible native pointer with a crisp teal tracking halo */
+@media (hover:hover) and (pointer:fine) {
+  html, body, body * { cursor: auto !important; }
+  a, button, [role="button"], input[type="button"], input[type="submit"],
+  .nav-link, .quick-access-card, .project-preview { cursor: pointer !important; }
+
+  .app-frame {
+    isolation: isolate;
+  }
+  .app-frame:after {
+    content: "" !important;
+    position: fixed !important;
+    z-index: 99999 !important;
+    pointer-events: none !important;
+    left: var(--mouse-x, 50%) !important;
+    top: var(--mouse-y, 50%) !important;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    border: 1.5px solid rgba(112, 255, 222, .95) !important;
+    background: radial-gradient(circle, rgba(114,255,222,.2) 0 18%, rgba(28,177,165,.08) 42%, transparent 72%) !important;
+    box-shadow: 0 0 8px rgba(72,235,211,.65), 0 0 22px rgba(43,190,178,.28), inset 0 0 8px rgba(128,255,232,.2) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    animation: nexoraCursorBreathe 1.8s ease-in-out infinite !important;
+    transition: left .045s linear, top .045s linear, width .16s ease, height .16s ease !important;
+  }
+  .app-frame:has(button:hover):after,
+  .app-frame:has(a:hover):after,
+  .app-frame:has([role="button"]:hover):after {
+    width: 42px !important;
+    height: 42px !important;
+    border-color: #bafff0 !important;
+    background: rgba(72,235,211,.13) !important;
+  }
+  .nexora-cursor-spark {
+    z-index: 99998 !important;
+    opacity: .9;
+  }
+}
+@keyframes nexoraCursorBreathe {
+  0%, 100% { box-shadow: 0 0 7px rgba(72,235,211,.5), 0 0 16px rgba(43,190,178,.2), inset 0 0 6px rgba(128,255,232,.12); }
+  50% { box-shadow: 0 0 11px rgba(112,255,222,.8), 0 0 27px rgba(43,190,178,.36), inset 0 0 9px rgba(128,255,232,.25); }
+}
+@media (hover:none), (pointer:coarse) {
+  .app-frame:after { display: none !important; }
+  html, body, body * { cursor: auto !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .app-frame:after { animation: none !important; transition: none !important; }
+}
