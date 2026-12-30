@@ -244,6 +244,38 @@ function App() {
   }, []);
 
   useEffect(() => {
+    let audioContext;
+    const playClickTone = event => {
+      const target = event.target?.closest?.('button, a, [role="button"], .nav-link');
+      if (!target) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        audioContext ||= new AudioContextClass();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(740, now);
+        oscillator.frequency.exponentialRampToValueAtTime(1120, now + .075);
+        gain.gain.setValueAtTime(.0001, now);
+        gain.gain.exponentialRampToValueAtTime(.035, now + .012);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .16);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + .17);
+      } catch {}
+    };
+    document.addEventListener('click', playClickTone, true);
+    return () => {
+      document.removeEventListener('click', playClickTone, true);
+      audioContext?.close?.();
+    };
+  }, []);
+
+  useEffect(() => {
     const frame = document.querySelector('.app-frame');
     if (!frame) return;
     let lastX = 0;
