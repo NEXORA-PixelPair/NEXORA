@@ -3443,3 +3443,27 @@ button,.coral-button,.primary-button,.button-primary{
 @media(prefers-reduced-motion:reduce){
  .radar-point,.radar-tooltip,.constellation-line{transition:none!important;animation:none!important}
 }
+
+
+/* PERFORMANCE PASS — preserve the look, reduce continuous GPU work */
+.cosmic-dust i{box-shadow:0 0 5px rgba(110,255,221,.72)!important;filter:none!important}
+.cosmic-dust i:nth-child(7n+1){box-shadow:0 0 6px rgba(255,218,151,.65)!important}
+.cosmic-dust i:nth-child(7n+3){box-shadow:0 0 7px rgba(124,255,231,.72)!important}
+.cosmic-dust i:nth-child(13n){animation-name:cosmicDustTwinkle!important}
+.ambient-effects:before{
+ animation:auroraDrift 32s ease-in-out infinite alternate!important;
+ filter:blur(24px)!important;
+}
+.stardust-trail{filter:drop-shadow(0 0 4px rgba(78,255,218,.5))!important;animation-duration:20s!important}
+.overview-banner:after{animation-duration:16s!important}
+.stats-row>*:before,.knowledge-radar-card:before,.quick-access-card:before,.project-preview:before{animation-duration:22s!important}
+.graphic-core.crystal-core:after{animation-duration:24s!important;filter:blur(8px)!important}
+.overview-banner .graphic-ring{filter:drop-shadow(0 0 4px rgba(109,255,224,.45))!important}
+.overview-banner .graphic-core.crystal-core{filter:drop-shadow(0 0 14px rgba(117,255,223,.65))!important}
+.topbar,.sidebar,.knowledge-radar-card{backdrop-filter:blur(10px)!important}
+.radar-point:hover,.radar-point:focus-visible{animation:none!important;box-shadow:0 0 0 5px rgba(91,255,223,.22),0 0 18px 6px rgba(80,255,223,.8)!important}
+@media(prefers-reduced-motion:reduce){
+ .cosmic-dust i,.stardust-trail,.ambient-effects:before,.overview-banner:after,
+ .stats-row>*:before,.knowledge-radar-card:before,.quick-access-card:before,
+ .project-preview:before,.graphic-core.crystal-core:after{animation:none!important}
+}
