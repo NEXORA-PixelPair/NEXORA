@@ -1127,6 +1127,31 @@ function OverviewPage({ user, isMock, projects, reports, risks, onPage, githubSt
         <StatCard icon={FileCheck2} label="PASS-ON REPORTS" value={reports.length} detail="Saved to your workspace" />
         <StatCard icon={Target} label="KNOWLEDGE SIGNALS" value={risks.length} detail="Items to review" accent />
       </section>
+      <section className="quick-access-section" aria-label="Quick workspace actions">
+        <div className="section-title-row quick-access-heading">
+          <div><div className="eyebrow">MOVE WITH MOMENTUM</div><h2>Your workspace, at a glance.</h2></div>
+          <span className="quick-access-note"><span className="live-dot" /> {githubStatus.connected ? 'GitHub connected' : 'Ready when you are'}</span>
+        </div>
+        <div className="quick-access-grid">
+          <button className="quick-access-card" onClick={() => onPage('Projects')}>
+            <span className="quick-access-icon"><FolderKanban size={19} /></span>
+            <span className="quick-access-copy"><b>Project spaces</b><small>Organise work and context</small></span>
+            <strong className="quick-access-count">{projects.length}</strong>
+            <ArrowUpRight className="quick-access-arrow" size={17} />
+          </button>
+          <button className="quick-access-card" onClick={() => onPage('Repositories')}>
+            <span className="quick-access-icon"><Code2 size={19} /></span>
+            <span className="quick-access-copy"><b>Repositories</b><small>{githubStatus.connected ? 'Explore connected code' : 'Connect GitHub to begin'}</small></span>
+            <ArrowUpRight className="quick-access-arrow" size={17} />
+          </button>
+          <button className="quick-access-card" onClick={() => onPage('Project intelligence')}>
+            <span className="quick-access-icon"><BookOpen size={19} /></span>
+            <span className="quick-access-copy"><b>Project intelligence</b><small>Decisions, evidence and gaps</small></span>
+            <strong className="quick-access-count">{risks.length}</strong>
+            <ArrowUpRight className="quick-access-arrow" size={17} />
+          </button>
+        </div>
+      </section>
       <section className="overview-lower">
         <div className="section-title-row"><div><div className="eyebrow">YOUR WORKSPACES</div><h2>Pick up where it matters.</h2></div><button className="text-link" onClick={() => onPage('Projects')}>All projects <ArrowRight size={16} /></button></div>
         <div className="project-preview-grid">
