@@ -2474,3 +2474,40 @@ button:active,a:active,[role=button]:active{transform:scale(.975)!important}
  }
  .app-frame:after{display:none!important}
 }
+
+
+/* NEXORA GREEN COMET CURSOR — luminous head with a soft motion trail */
+.app-frame:after{
+ content:"";
+ position:fixed;
+ z-index:9999;
+ pointer-events:none;
+ left:var(--mouse-x,50%);
+ top:var(--mouse-y,50%);
+ width:112px;
+ height:22px;
+ border-radius:999px;
+ transform:translate(-82%,-50%) rotate(-24deg);
+ transform-origin:82% 50%;
+ background:
+  radial-gradient(circle at 83% 50%,#eafff3 0 2.2%,#b8ffd5 3.5%,#66ffae 7%,rgba(65,255,157,.8) 11%,rgba(35,219,125,.24) 19%,transparent 27%),
+  linear-gradient(90deg,transparent 0%,rgba(22,185,98,0) 10%,rgba(32,214,118,.12) 32%,rgba(56,255,151,.42) 66%,rgba(159,255,201,.78) 82%,transparent 100%);
+ filter:drop-shadow(0 0 5px rgba(83,255,160,.9)) drop-shadow(0 0 13px rgba(35,226,121,.58));
+ opacity:.96;
+ mix-blend-mode:screen;
+ transition:left .075s linear,top .075s linear,opacity .2s ease;
+ animation:cometPulse 1.8s ease-in-out infinite;
+}
+@keyframes cometPulse{
+ 0%,100%{filter:drop-shadow(0 0 4px rgba(83,255,160,.75)) drop-shadow(0 0 10px rgba(35,226,121,.42));opacity:.82}
+ 50%{filter:drop-shadow(0 0 8px rgba(146,255,191,1)) drop-shadow(0 0 19px rgba(35,226,121,.75));opacity:1}
+}
+.app-frame:has(button:hover):after,.app-frame:has(a:hover):after{
+ width:128px;height:25px;
+}
+@media(hover:none),(pointer:coarse){
+ .app-frame:after{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-frame:after{animation:none!important;transition:none!important}
+}
