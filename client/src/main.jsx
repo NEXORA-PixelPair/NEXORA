@@ -1109,6 +1109,7 @@ function OverviewPage({ user, isMock, projects, reports, risks, onPage, githubSt
         <h1>{isMock ? 'Explore the workspace.' : `Good to have you back, ${user?.name?.split(' ')[0] || 'there'}.`}</h1>
         <p>Start with one project. NEXORA will help preserve the context that keeps it moving.</p>
       </section>
+      <section className="overview-feature-grid">
       <section className="overview-banner">
         <div className="banner-copy">
           <span className="banner-kicker">THE INTELLIGENCE THAT REMAINS</span>
@@ -1121,6 +1122,14 @@ function OverviewPage({ user, isMock, projects, reports, risks, onPage, githubSt
           <div className="graphic-core"><img src="/brand/nexora-mark.png" alt="NEXORA" /></div>
           <div className="graphic-chip chip-1"><Code2 /></div><div className="graphic-chip chip-2"><Users /></div><div className="graphic-chip chip-3"><FileText /></div>
         </div>
+      </section>
+      <aside className="knowledge-radar-card" aria-label="Knowledge radar visualization">
+        <div className="radar-heading"><span>KNOWLEDGE RADAR</span><i>LIVE</i></div>
+        <div className="radar-scope"><div className="radar-sweep" /><span className="radar-crosshair" />
+          <i className="radar-point point-a" /><i className="radar-point point-b" /><i className="radar-point point-c" /><i className="radar-point point-d" /><i className="radar-point point-e" />
+        </div>
+        <div className="radar-foot"><span><i /> Signals mapped</span><b>{risks.length} active</b></div>
+      </aside>
       </section>
       <section className="stats-row">
         <StatCard icon={FolderKanban} label="PROJECTS" value={projects.length} detail="In this account" />
