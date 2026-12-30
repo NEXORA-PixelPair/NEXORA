@@ -671,7 +671,7 @@ function App() {
         )}
         <div className="ambient-effects" aria-hidden="true">
           <div className="cosmic-dust">
-            {Array.from({ length: 180 }, (_, i) => (
+            {Array.from({ length: 64 }, (_, i) => (
               <i key={i} style={{
                 '--dust-x': `${(i * 37 + 7) % 100}%`,
                 '--dust-y': `${(i * 61 + 13) % 100}%`,
