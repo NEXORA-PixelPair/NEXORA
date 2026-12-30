@@ -3467,3 +3467,57 @@ button,.coral-button,.primary-button,.button-primary{
  .stats-row>*:before,.knowledge-radar-card:before,.quick-access-card:before,
  .project-preview:before,.graphic-core.crystal-core:after{animation:none!important}
 }
+
+
+/* CHAMPAGNE GOLD ACCENT — restrained luxury contrast */
+:root{
+ --champagne:#D8BD83;
+ --champagne-light:#F2DDAA;
+ --champagne-deep:#A98750;
+}
+.eyebrow,.banner-kicker{
+ color:var(--champagne-light)!important;
+ text-shadow:0 0 16px rgba(216,189,131,.2);
+}
+.brand-row:after{
+ background:linear-gradient(90deg,transparent,rgba(216,189,131,.82),rgba(242,221,170,.48),transparent)!important;
+}
+.nav-link.active{
+ box-shadow:inset 3px 0 var(--champagne)!important;
+}
+.nav-link.active svg,.nav-link:hover svg{
+ color:var(--champagne-light)!important;
+}
+.nav-number{
+ background:linear-gradient(135deg,var(--champagne-light),var(--champagne-deep))!important;
+ color:#202427!important;
+}
+.overview-banner .graphic-ring.ring-2{
+ border-color:rgba(242,221,170,.52)!important;
+ filter:drop-shadow(0 0 7px rgba(216,189,131,.55))!important;
+}
+.overview-banner .crystal-particles i,
+.overview-banner .banner-glitter-field i{
+ box-shadow:0 0 6px 2px rgba(242,221,170,.8),0 0 17px 4px rgba(216,189,131,.42),0 0 25px 5px rgba(62,255,210,.2)!important;
+}
+.stat-card strong,.stats-row strong{
+ color:var(--champagne-light)!important;
+ text-shadow:0 0 13px rgba(216,189,131,.28),0 0 25px rgba(110,255,220,.18)!important;
+}
+.radar-impact,.radar-foot b{
+ color:var(--champagne-light)!important;
+}
+.radar-point:hover,.radar-point:focus-visible{
+ box-shadow:0 0 0 5px rgba(91,255,223,.18),0 0 0 10px rgba(216,189,131,.2),0 0 24px 8px rgba(80,255,223,.72)!important;
+}
+.radar-tooltip{
+ border-color:rgba(216,189,131,.48)!important;
+}
+.radar-category{
+ color:var(--champagne-light)!important;
+ border-color:rgba(216,189,131,.3)!important;
+ background:rgba(216,189,131,.09)!important;
+}
+.stardust-trail{
+ background:linear-gradient(90deg,transparent,rgba(71,255,218,.04),rgba(151,255,224,.62),rgba(242,221,170,.78),transparent)!important;
+}
