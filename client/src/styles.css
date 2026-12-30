@@ -2808,3 +2808,94 @@ button,.coral-button,.primary-button,.button-primary{
  .overview-banner .graphic-ring,.overview-banner .crystal-particles i{animation:none!important}
  .overview-banner .crystal-particles i{opacity:.5!important}
 }
+
+
+/* Centered crystal hero + atmospheric emerald glitter rain */
+.overview-banner{position:relative!important;isolation:isolate!important}
+.overview-banner .banner-copy{z-index:6!important;max-width:54%!important}
+.overview-banner .banner-graphic{
+  right:5%!important;left:auto!important;top:50%!important;
+  width:340px!important;height:300px!important;
+  transform:translateY(-50%)!important;z-index:4!important;
+}
+.overview-banner .graphic-core.crystal-core{
+  left:50%!important;top:50%!important;
+  width:142px!important;height:184px!important;
+  transform:translate(-50%,-50%)!important;
+  animation:crystalLevitate 4.8s ease-in-out infinite!important;
+}
+.overview-banner .crystal-svg{
+  width:100%!important;height:100%!important;
+  animation:crystalTurn 9s linear infinite,crystalShine 3.2s ease-in-out infinite!important;
+}
+.overview-banner .graphic-ring.ring-1{
+  width:275px!important;height:132px!important;
+  transform:translate(-50%,-50%) rotate(-25deg)!important;
+}
+.overview-banner .graphic-ring.ring-2{
+  width:310px!important;height:168px!important;
+  transform:translate(-50%,-50%) rotate(32deg)!important;
+}
+.overview-banner .banner-glitter-field{
+  position:absolute!important;inset:0!important;z-index:2!important;
+  overflow:hidden!important;pointer-events:none!important;
+  background:
+   radial-gradient(ellipse at 76% 48%,rgba(51,255,207,.12),transparent 35%),
+   radial-gradient(ellipse at 88% 18%,rgba(88,255,221,.07),transparent 26%);
+}
+.overview-banner .banner-glitter-field i{
+  position:absolute!important;left:var(--gx)!important;top:-12px!important;
+  width:var(--gs)!important;height:var(--gs)!important;border-radius:50%!important;
+  background:#c9fff0!important;opacity:0!important;
+  box-shadow:0 0 5px 2px rgba(123,255,220,.9),0 0 13px 4px rgba(57,230,181,.42)!important;
+  animation:bannerGlitterFall var(--gd) linear infinite!important;
+  animation-delay:var(--delay)!important;
+}
+.overview-banner .banner-glitter-field i:nth-child(1){--gx:8%;--gs:3px;--gd:5.4s;--delay:-1s}
+.overview-banner .banner-glitter-field i:nth-child(2){--gx:15%;--gs:2px;--gd:4.1s;--delay:-3s}
+.overview-banner .banner-glitter-field i:nth-child(3){--gx:23%;--gs:4px;--gd:6s;--delay:-2s}
+.overview-banner .banner-glitter-field i:nth-child(4){--gx:31%;--gs:2px;--gd:4.8s;--delay:-4s}
+.overview-banner .banner-glitter-field i:nth-child(5){--gx:39%;--gs:3px;--gd:5.7s;--delay:-1.7s}
+.overview-banner .banner-glitter-field i:nth-child(6){--gx:47%;--gs:2px;--gd:4.4s;--delay:-2.7s}
+.overview-banner .banner-glitter-field i:nth-child(7){--gx:54%;--gs:4px;--gd:6.2s;--delay:-3.8s}
+.overview-banner .banner-glitter-field i:nth-child(8){--gx:61%;--gs:2px;--gd:4.7s;--delay:-.8s}
+.overview-banner .banner-glitter-field i:nth-child(9){--gx:68%;--gs:3px;--gd:5.2s;--delay:-2.4s}
+.overview-banner .banner-glitter-field i:nth-child(10){--gx:74%;--gs:2px;--gd:4.3s;--delay:-3.2s}
+.overview-banner .banner-glitter-field i:nth-child(11){--gx:81%;--gs:4px;--gd:5.9s;--delay:-1.4s}
+.overview-banner .banner-glitter-field i:nth-child(12){--gx:89%;--gs:2px;--gd:4.6s;--delay:-2.1s}
+.overview-banner .banner-glitter-field i:nth-child(13){--gx:96%;--gs:3px;--gd:5.5s;--delay:-4.3s}
+.overview-banner .banner-glitter-field i:nth-child(14){--gx:12%;--gs:2px;--gd:6.3s;--delay:-4.7s}
+.overview-banner .banner-glitter-field i:nth-child(15){--gx:28%;--gs:3px;--gd:4.9s;--delay:-.5s}
+.overview-banner .banner-glitter-field i:nth-child(16){--gx:44%;--gs:2px;--gd:5.6s;--delay:-3.5s}
+.overview-banner .banner-glitter-field i:nth-child(17){--gx:59%;--gs:3px;--gd:4.2s;--delay:-1.9s}
+.overview-banner .banner-glitter-field i:nth-child(18){--gx:77%;--gs:2px;--gd:5.8s;--delay:-.3s}
+.overview-banner .banner-glitter-field i:nth-child(19){--gx:92%;--gs:3px;--gd:4.5s;--delay:-2.9s}
+.overview-banner .banner-glitter-field i:nth-child(20){--gx:5%;--gs:2px;--gd:5.1s;--delay:-3.9s}
+.overview-banner .banner-glitter-field i:nth-child(21){--gx:19%;--gs:3px;--gd:6.1s;--delay:-2.3s}
+.overview-banner .banner-glitter-field i:nth-child(22){--gx:35%;--gs:2px;--gd:4.6s;--delay:-1.1s}
+.overview-banner .banner-glitter-field i:nth-child(23){--gx:51%;--gs:4px;--gd:5.3s;--delay:-4.1s}
+.overview-banner .banner-glitter-field i:nth-child(24){--gx:66%;--gs:2px;--gd:4.9s;--delay:-1.6s}
+.overview-banner .banner-glitter-field i:nth-child(25){--gx:84%;--gs:3px;--gd:6s;--delay:-3.4s}
+.overview-banner .banner-glitter-field i:nth-child(26){--gx:98%;--gs:2px;--gd:4.4s;--delay:-.9s}
+.overview-banner .banner-glitter-field i:nth-child(27){--gx:26%;--gs:2px;--gd:5.7s;--delay:-2.8s}
+.overview-banner .banner-glitter-field i:nth-child(28){--gx:42%;--gs:3px;--gd:4.3s;--delay:-3.6s}
+.overview-banner .banner-glitter-field i:nth-child(29){--gx:57%;--gs:2px;--gd:5.5s;--delay:-.6s}
+.overview-banner .banner-glitter-field i:nth-child(30){--gx:72%;--gs:3px;--gd:4.8s;--delay:-2.6s}
+.overview-banner .banner-glitter-field i:nth-child(31){--gx:87%;--gs:2px;--gd:6.2s;--delay:-1.3s}
+.overview-banner .banner-glitter-field i:nth-child(32){--gx:3%;--gs:3px;--gd:4.7s;--delay:-4.5s}
+.overview-banner .banner-glitter-field i:nth-child(33){--gx:49%;--gs:2px;--gd:5.9s;--delay:-1.8s}
+.overview-banner .banner-glitter-field i:nth-child(34){--gx:94%;--gs:3px;--gd:5s;--delay:-3.1s}
+@keyframes bannerGlitterFall{
+  0%{opacity:0;transform:translate3d(0,-5px,0) scale(.45)}
+  12%{opacity:.9}
+  80%{opacity:.65}
+  100%{opacity:0;transform:translate3d(12px,390px,0) scale(.1)}
+}
+@media(max-width:850px){
+ .overview-banner .banner-copy{max-width:100%!important}
+ .overview-banner .banner-graphic{left:50%!important;right:auto!important;top:76%!important;transform:translate(-50%,-50%) scale(.72)!important;opacity:.3!important}
+ .overview-banner .banner-glitter-field{opacity:.65}
+}
+@media(prefers-reduced-motion:reduce){
+ .overview-banner .banner-glitter-field i{animation:none!important;opacity:.25!important}
+}
