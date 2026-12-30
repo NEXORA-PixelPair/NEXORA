@@ -246,6 +246,9 @@ function App() {
   useEffect(() => {
     const frame = document.querySelector('.app-frame');
     if (!frame) return;
+    let lastX = 0;
+    let lastY = 0;
+    let lastSpark = 0;
     const move = event => {
       const x = event.clientX / window.innerWidth;
       const y = event.clientY / window.innerHeight;
@@ -253,9 +256,29 @@ function App() {
       frame.style.setProperty('--mouse-y', `${y * 100}%`);
       frame.style.setProperty('--parallax-x', `${(x - 0.5) * 16}px`);
       frame.style.setProperty('--parallax-y', `${(y - 0.5) * 12}px`);
+      const now = performance.now();
+      const dx = event.clientX - lastX;
+      const dy = event.clientY - lastY;
+      if (now - lastSpark > 24 && Math.hypot(dx, dy) > 2) {
+        lastSpark = now;
+        const spark = document.createElement('i');
+        spark.className = 'nexora-cursor-spark';
+        spark.style.left = `${event.clientX - dx * .35 + (Math.random() - .5) * 13}px`;
+        spark.style.top = `${event.clientY - dy * .35 + (Math.random() - .5) * 13}px`;
+        spark.style.setProperty('--spark-size', `${2 + Math.random() * 4}px`);
+        spark.style.setProperty('--spark-drift-x', `${(Math.random() - .5) * 34 - dx * .12}px`);
+        spark.style.setProperty('--spark-drift-y', `${(Math.random() - .5) * 34 - dy * .12}px`);
+        document.body.appendChild(spark);
+        window.setTimeout(() => spark.remove(), 720);
+      }
+      lastX = event.clientX;
+      lastY = event.clientY;
     };
     window.addEventListener('mousemove', move, { passive: true });
-    return () => window.removeEventListener('mousemove', move);
+    return () => {
+      window.removeEventListener('mousemove', move);
+      document.querySelectorAll('.nexora-cursor-spark').forEach(spark => spark.remove());
+    };
   }, [token, workspace, page]);
 
   useEffect(() => {
