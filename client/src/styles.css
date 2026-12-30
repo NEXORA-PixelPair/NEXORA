@@ -3211,3 +3211,32 @@ button,.coral-button,.primary-button,.button-primary{
  .stats-row{grid-template-columns:1fr!important}
 }
 @media(prefers-reduced-motion:reduce){.app-frame .ambient-effects:before,.overview-banner .graphic-core.crystal-core,.overview-banner .graphic-ring{animation:none!important}}
+
+
+/* Center the crystal precisely in the banner's visual stage */
+.overview-banner{position:relative!important}
+.overview-banner .banner-copy{position:relative!important;z-index:8!important;max-width:52%!important}
+.overview-banner .banner-graphic{
+  position:absolute!important;
+  left:52%!important;right:0!important;top:50%!important;bottom:auto!important;
+  width:48%!important;height:100%!important;
+  transform:translateY(-50%)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+.overview-banner .graphic-core.crystal-core{
+  position:absolute!important;left:50%!important;top:50%!important;
+  right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  margin:0!important;
+}
+.overview-banner .graphic-ring.ring-1,
+.overview-banner .graphic-ring.ring-2{
+  position:absolute!important;left:50%!important;top:50%!important;
+  right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%) rotate(-25deg)!important;
+}
+.overview-banner .graphic-ring.ring-2{transform:translate(-50%,-50%) rotate(32deg)!important}
+@media(max-width:650px){
+ .overview-banner .banner-copy{max-width:100%!important}
+ .overview-banner .banner-graphic{left:50%!important;top:76%!important;width:100%!important;height:55%!important;transform:translate(-50%,-50%)!important}
+}
