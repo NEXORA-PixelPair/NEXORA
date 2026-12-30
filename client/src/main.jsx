@@ -670,7 +670,21 @@ function App() {
           </div>
         )}
         <div className="ambient-effects" aria-hidden="true">
+          <div className="cosmic-dust">
+            {Array.from({ length: 96 }, (_, i) => (
+              <i key={i} style={{
+                '--dust-x': `${(i * 37 + 7) % 100}%`,
+                '--dust-y': `${(i * 61 + 13) % 100}%`,
+                '--dust-size': `${1.4 + (i % 5) * 0.75}px`,
+                '--dust-duration': `${5.5 + (i % 9) * 1.15}s`,
+                '--dust-delay': `-${(i % 17) * 0.73}s`,
+                '--dust-drift': `${(i % 2 ? 1 : -1) * (12 + (i % 7) * 5)}px`,
+                '--dust-hue': i % 7
+              }} />
+            ))}
+          </div>
           <span className="shooting-star star-a" /><span className="shooting-star star-b" /><span className="shooting-star star-c" />
+          <span className="stardust-trail trail-one" /><span className="stardust-trail trail-two" /><span className="stardust-trail trail-three" />
         </div>
         {commandOpen && (
           <div className="command-overlay" onClick={() => setCommandOpen(false)}>
