@@ -2717,3 +2717,94 @@ button,.coral-button,.primary-button,.button-primary{
 @media (prefers-reduced-motion:reduce) {
   .app-frame:after { animation: none !important; transition: none !important; }
 }
+
+
+/* REFERENCE CRYSTAL — rotating emerald prism with orbit trails and falling glitter */
+.overview-banner .banner-graphic{
+  opacity:1!important;
+  width:clamp(230px,25vw,330px)!important;
+  height:290px!important;
+  perspective:900px;
+  filter:drop-shadow(0 0 28px rgba(83,255,213,.22))!important;
+}
+.overview-banner .graphic-core.crystal-core{
+  width:132px!important;height:168px!important;
+  border-radius:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+  display:grid;place-items:center;
+  transform:translate(-50%,-50%)!important;
+  animation:crystalLevitate 4.8s ease-in-out infinite!important;
+  z-index:3;
+}
+.overview-banner .crystal-svg{
+  width:100%!important;height:100%!important;overflow:visible;
+  transform-style:preserve-3d;
+  transform-origin:50% 50%;
+  animation:crystalTurn 9s linear infinite,crystalShine 3.2s ease-in-out infinite;
+  filter:drop-shadow(0 0 10px rgba(126,255,220,.85)) drop-shadow(0 0 28px rgba(49,230,183,.48));
+}
+.overview-banner .graphic-ring{
+  left:50%!important;top:50%!important;
+  border:1.5px solid rgba(104,255,220,.68)!important;
+  box-shadow:0 0 10px rgba(70,255,213,.34),inset 0 0 12px rgba(70,255,213,.1)!important;
+  opacity:.9;
+}
+.overview-banner .graphic-ring.ring-1{
+  width:245px!important;height:112px!important;border-radius:50%!important;
+  transform:translate(-50%,-50%) rotate(-27deg)!important;
+  animation:crystalOrbitA 7s linear infinite!important;
+}
+.overview-banner .graphic-ring.ring-2{
+  width:280px!important;height:142px!important;border-radius:50%!important;
+  border-style:solid!important;
+  transform:translate(-50%,-50%) rotate(31deg)!important;
+  animation:crystalOrbitB 10s linear infinite!important;
+}
+.overview-banner .graphic-chip{display:none!important}
+.overview-banner .crystal-particles{
+  position:absolute!important;inset:0!important;z-index:4!important;
+  pointer-events:none!important;overflow:visible!important;
+}
+.overview-banner .crystal-particles i{
+  position:absolute!important;left:var(--glitter-x,50%)!important;
+  top:var(--glitter-y,50%)!important;
+  width:var(--glitter-size,4px)!important;height:var(--glitter-size,4px)!important;
+  border-radius:50%!important;
+  background:#dffff5!important;
+  box-shadow:0 0 5px 2px rgba(135,255,222,.95),0 0 15px 5px rgba(55,235,183,.52)!important;
+  opacity:0!important;
+  animation:glitterDrip var(--glitter-speed,2.8s) ease-in infinite!important;
+  animation-delay:var(--glitter-delay,0s)!important;
+}
+.overview-banner .crystal-particles i:nth-child(1){--glitter-x:18%;--glitter-y:8%;--glitter-size:3px;--glitter-speed:3.1s;--glitter-delay:-.4s}
+.overview-banner .crystal-particles i:nth-child(2){--glitter-x:32%;--glitter-y:20%;--glitter-size:5px;--glitter-speed:3.7s;--glitter-delay:-2s}
+.overview-banner .crystal-particles i:nth-child(3){--glitter-x:47%;--glitter-y:2%;--glitter-size:3px;--glitter-speed:2.6s;--glitter-delay:-1.2s}
+.overview-banner .crystal-particles i:nth-child(4){--glitter-x:65%;--glitter-y:14%;--glitter-size:4px;--glitter-speed:3.4s;--glitter-delay:-2.5s}
+.overview-banner .crystal-particles i:nth-child(5){--glitter-x:80%;--glitter-y:30%;--glitter-size:3px;--glitter-speed:2.9s;--glitter-delay:-.8s}
+.overview-banner .crystal-particles i:nth-child(6){--glitter-x:24%;--glitter-y:42%;--glitter-size:4px;--glitter-speed:3.5s;--glitter-delay:-1.7s}
+.overview-banner .crystal-particles i:nth-child(7){--glitter-x:74%;--glitter-y:50%;--glitter-size:5px;--glitter-speed:3.8s;--glitter-delay:-3s}
+.overview-banner .crystal-particles i:nth-child(8){--glitter-x:40%;--glitter-y:65%;--glitter-size:3px;--glitter-speed:2.7s;--glitter-delay:-1.4s}
+.overview-banner .crystal-particles i:nth-child(9){--glitter-x:58%;--glitter-y:78%;--glitter-size:4px;--glitter-speed:3.2s;--glitter-delay:-2.2s}
+@keyframes crystalTurn{
+  0%{transform:rotateY(0deg) rotateX(-8deg) rotateZ(0deg) scale(1)}
+  50%{transform:rotateY(180deg) rotateX(8deg) rotateZ(4deg) scale(1.04)}
+  100%{transform:rotateY(360deg) rotateX(-8deg) rotateZ(0deg) scale(1)}
+}
+@keyframes crystalLevitate{0%,100%{translate:0 4px}50%{translate:0 -9px}}
+@keyframes crystalShine{0%,100%{filter:drop-shadow(0 0 8px rgba(126,255,220,.68)) drop-shadow(0 0 20px rgba(49,230,183,.35))}50%{filter:drop-shadow(0 0 15px rgba(180,255,236,1)) drop-shadow(0 0 38px rgba(49,230,183,.7))}}
+@keyframes crystalOrbitA{from{transform:translate(-50%,-50%) rotate(-27deg)}to{transform:translate(-50%,-50%) rotate(333deg)}}
+@keyframes crystalOrbitB{from{transform:translate(-50%,-50%) rotate(31deg)}to{transform:translate(-50%,-50%) rotate(-329deg)}}
+@keyframes glitterDrip{
+  0%{opacity:0;translate:0 -12px;scale:.45}
+  12%{opacity:.95}
+  72%{opacity:.8}
+  100%{opacity:0;translate:var(--glitter-drift,8px) 125px;scale:.1}
+}
+@media(max-width:850px){
+ .overview-banner .banner-graphic{right:-12%!important;opacity:.42!important;transform:translate(8%,-50%) scale(.82)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .overview-banner .crystal-svg,.overview-banner .graphic-core.crystal-core,
+ .overview-banner .graphic-ring,.overview-banner .crystal-particles i{animation:none!important}
+ .overview-banner .crystal-particles i{opacity:.5!important}
+}
