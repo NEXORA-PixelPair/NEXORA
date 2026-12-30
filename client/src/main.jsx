@@ -1208,10 +1208,31 @@ function OverviewPage({ user, isMock, projects, reports, risks, onPage, githubSt
           <div className="graphic-chip chip-1"><Code2 /></div><div className="graphic-chip chip-2"><Users /></div><div className="graphic-chip chip-3"><FileText /></div>
         </div>
       </section>
-      <aside className="knowledge-radar-card" aria-label="Knowledge radar visualization">
+      <aside className="knowledge-radar-card" aria-label="Interactive knowledge radar">
         <div className="radar-heading"><span>KNOWLEDGE RADAR</span><i>LIVE</i></div>
-        <div className="radar-scope"><div className="radar-sweep" /><span className="radar-crosshair" />
-          <i className="radar-point point-a" /><i className="radar-point point-b" /><i className="radar-point point-c" /><i className="radar-point point-d" /><i className="radar-point point-e" />
+        <div className="radar-scope">
+          <div className="radar-sweep" />
+          <span className="radar-crosshair" />
+          <svg className="radar-constellation" viewBox="0 0 200 200" aria-hidden="true">
+            <path className="constellation-line line-a" d="M54 53 L145 70 L124 151 L38 135 Z" />
+            <path className="constellation-line line-b" d="M54 53 L105 32 L145 70" />
+            <path className="constellation-line line-c" d="M38 135 L105 32 L124 151" />
+          </svg>
+          {[
+            {id:'auth',cls:'point-a',title:'Auth Service Handover',category:'Repository',summary:'Authentication flow and ownership context.',status:'High Priority',target:'Repositories'},
+            {id:'bugs',cls:'point-b',title:'Bug Scan Findings',category:'Bug Scan',summary:'Potential issues flagged for review.',status:'Review recommended',target:'AI Bug Scanner'},
+            {id:'reports',cls:'point-c',title:'Pass-on Notes',category:'Pass-on Note',summary:'Project decisions and handover context.',status:'Updated recently',target:'Pass-on reports'},
+            {id:'project',cls:'point-d',title:'Project Knowledge',category:'Project',summary:'Key decisions, evidence and open gaps.',status:'Active signal',target:'Project intelligence'},
+            {id:'signals',cls:'point-e',title:'Linked Signals',category:'Intelligence',summary:'Related knowledge signals across NEXORA.',status:`${risks.length} linked signals`,target:'Knowledge radar'}
+          ].map(node => (
+            <button key={node.id} type="button" className={`radar-point ${node.cls}`} aria-label={`${node.title}. ${node.summary}. Click to inspect.`} onClick={() => onPage(node.target)}>
+              <span className="radar-tooltip">
+                <b>{node.title}</b><small className="radar-category">{node.category}</small>
+                <span>{node.summary}</span><strong className="radar-impact">{node.status}</strong>
+                <small className="radar-action">Click to inspect →</small>
+              </span>
+            </button>
+          ))}
         </div>
         <div className="radar-foot"><span><i /> Signals mapped</span><b>{risks.length} active</b></div>
       </aside>
