@@ -2045,3 +2045,81 @@ a:hover{color:#c0ffdc!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* FINAL GREEN CLEANUP — remove remaining violet/blue surfaces */
+:root{
+ --premium-violet:rgba(38,190,111,.12)!important;
+ --glass-border:rgba(105,226,157,.18)!important;
+ --glass-highlight:rgba(134,255,186,.05)!important;
+}
+.app-frame{grid-template-columns:300px minmax(0,1fr)!important}
+.sidebar{
+ width:300px!important;min-width:300px!important;
+ background:linear-gradient(180deg,#082b1b 0%,#041a10 58%,#03140c 100%)!important;
+ border-right:1px solid rgba(101,224,153,.24)!important;
+}
+.sidebar .account-strip{
+ background:linear-gradient(120deg,#0c6845 0%,#0c4b35 55%,#083a29 100%)!important;
+ border:1px solid rgba(112,246,171,.42)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.22),0 0 18px rgba(49,220,131,.12)!important;
+}
+.sidebar .account-strip:before{
+ background:linear-gradient(110deg,rgba(95,255,174,.12),transparent 55%,rgba(40,191,111,.08))!important;
+}
+.sidebar .account-strip:after{
+ background:radial-gradient(circle at 80% 50%,rgba(114,255,181,.18),transparent 40%)!important;
+}
+.stats-row>.stat-card,
+.stats-row>article,
+.stats-row>div{
+ background:linear-gradient(135deg,#0d3925 0%,#09291b 58%,#071f15 100%)!important;
+ border:1px solid rgba(104,222,153,.27)!important;
+ color:#eafff2!important;
+}
+.stats-row>*:nth-child(1),
+.stats-row>*:nth-child(2),
+.stats-row>*:nth-child(3){
+ background:linear-gradient(135deg,#10432b 0%,#0b3020 52%,#082619 100%)!important;
+ border-color:rgba(102,226,154,.28)!important;
+}
+.stats-row>*:nth-child(2):before,.stats-row>*:nth-child(2):after,
+.stats-row>*:nth-child(3):before,.stats-row>*:nth-child(3):after{
+ border-color:rgba(102,235,160,.25)!important;
+}
+.stat-card .stat-art,.stat-art,.stat-art svg{
+ filter:hue-rotate(-18deg) saturate(.9)!important;
+}
+.overview-banner,.knowledge-radar-card,.quick-access-section,
+.quick-access-card,.project-preview,.next-step-strip,.form-panel,
+.project-list-card,.report-card,.repository-card,.source-card,
+.intelligence-card,.chat-panel,.settings-card,.empty-state,
+.metric-card,.content-card,.panel,.surface-card,.stat-card{
+ background-color:#092b1b!important;
+}
+.command-palette,.profile-menu,.notification-panel,.modal,
+.dropdown-menu,.tour-card,.bot-panel,.nexora-bot-panel{
+ background:linear-gradient(145deg,#0b3522,#041b11)!important;
+ border-color:rgba(105,226,157,.23)!important;
+}
+.bot-avatar,.nexora-bot-panel .bot-avatar{
+ background:linear-gradient(135deg,#79ffc0,#159b61)!important;
+ color:#052113!important;
+ box-shadow:0 0 18px rgba(63,227,151,.22)!important;
+}
+.nexora-bot-panel .bot-voice-btn.listening{
+ background:linear-gradient(135deg,#25c87f,#087849)!important;
+}
+@media(max-width:1100px){
+ .app-frame{grid-template-columns:1fr!important}
+ .sidebar{width:300px!important;min-width:300px!important}
+}
+@media(max-width:760px){
+ .app-frame{display:block!important}
+ .sidebar{
+  width:min(220px,86vw)!important;
+  min-width:min(220px,86vw)!important;
+  max-width:86vw!important;
+ }
+ .sidebar .account-strip{padding:13px 14px!important}
+}
