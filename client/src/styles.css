@@ -1601,3 +1601,27 @@ h1,h2,h3,h4,.page-heading h1,.banner-copy h2,.brand-wordmark,.sidebar{font-famil
 .pixel-intro .pixel-intro-content,.pixel-intro .pixel-intro-phases,.pixel-intro .pixel-ribbon-track,.pixel-intro .pixel-intro-progress,.pixel-intro .pixel-intro-skip{position:relative;z-index:2;}
 @keyframes landingParticlesFloat{0%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(-24px,-35px,0) rotate(2deg)}100%{transform:translate3d(0,-75px,0) rotate(0deg)}}
 @media(prefers-reduced-motion:reduce){.pixel-intro:after{animation:none!important}}
+
+
+/* NEXORA redesign polish — refined surfaces, clearer hierarchy and responsive knowledge tools */
+.command-caption{padding:13px 15px 7px;color:var(--muted,#a9b2ae);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.reconstruction-guide{position:relative;isolation:isolate;overflow:hidden;margin:0 0 22px;padding:24px 26px;border:1px solid rgba(43,167,154,.22);border-radius:22px;background:linear-gradient(112deg,rgba(20,127,120,.17),rgba(48,56,58,.78) 58%,rgba(255,120,104,.09));box-shadow:0 16px 42px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.045)}
+.reconstruction-guide:after{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-55px;top:-125px;border-radius:50%;border:1px solid rgba(85,220,205,.16);box-shadow:0 0 0 24px rgba(85,220,205,.025),0 0 0 48px rgba(85,220,205,.02)}
+.reconstruction-guide-description{max-width:760px;margin:0;color:var(--offwhite,#f3f1ea);font-size:14px;line-height:1.8}
+.intelligence-source-strip{gap:13px}
+.intelligence-source-strip>div{min-width:0;padding:19px 18px;border:1px solid rgba(236,242,237,.09);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.intelligence-source-strip>div:hover{transform:translateY(-3px);border-color:rgba(43,167,154,.32);background:linear-gradient(145deg,rgba(43,167,154,.09),rgba(255,255,255,.025))}
+.memory-form,.memory-library{min-width:0;border:1px solid rgba(236,242,237,.09);border-radius:22px;box-shadow:0 18px 45px rgba(0,0,0,.12)}
+.memory-form{background:linear-gradient(155deg,rgba(48,56,58,.92),rgba(35,42,44,.96));}
+.memory-library{background:rgba(28,34,36,.72)}
+.memory-form input,.memory-form textarea,.memory-form select{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.memory-form input:focus,.memory-form textarea:focus,.memory-form select:focus{border-color:rgba(43,167,154,.72);box-shadow:0 0 0 3px rgba(43,167,154,.12);outline:0}
+.source-card{border:1px solid rgba(236,242,237,.075);border-radius:16px;background:rgba(255,255,255,.025);transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.source-card:hover{transform:translateY(-2px);border-color:rgba(43,167,154,.28);background:rgba(43,167,154,.055)}
+.reconstruction-result,.analysis-result{border:1px solid rgba(43,167,154,.2);border-radius:20px;background:linear-gradient(145deg,rgba(20,127,120,.105),rgba(41,47,50,.78));box-shadow:0 15px 38px rgba(0,0,0,.12)}
+.reconstruction-item,.analysis-section{border:1px solid rgba(236,242,237,.075);border-radius:14px;background:rgba(255,255,255,.025)}
+button,a,input,textarea,select{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--teal-bright,#2ba79a);outline-offset:3px}
+@media(max-width:900px){.intelligence-source-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.intelligence-source-strip{grid-template-columns:minmax(0,1fr)}.reconstruction-guide{padding:19px 18px;border-radius:17px}.memory-form,.memory-library{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){.intelligence-source-strip>div,.source-card{transition:none!important}.intelligence-source-strip>div:hover,.source-card:hover{transform:none!important}}
