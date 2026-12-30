@@ -2562,3 +2562,103 @@ button:active,a:active,[role=button]:active{transform:scale(.975)!important}
  .nexora-cursor-spark{animation:none!important;display:none!important}
  .app-frame:after{animation:none!important}
 }
+
+
+/* TYPOGRAPHY UPGRADE — expressive display headings and clearer small labels */
+:root{
+ --font-display:'Space Grotesk','Poppins',sans-serif;
+ --font-body:'Inter',sans-serif;
+}
+body,button,input,textarea,select{
+ font-family:var(--font-body)!important;
+ letter-spacing:-.012em;
+}
+h1,h2,h3,h4,h5,h6,
+.page-heading h1,.welcome-block h1,
+.banner-copy h2,.section-title-row h2,
+.quick-access-heading h2,.overview-lower h2,
+.project-preview h3,.card h3{
+ font-family:var(--font-display)!important;
+ font-weight:700!important;
+ letter-spacing:-.045em!important;
+ text-wrap:balance;
+}
+.page-heading h1,.welcome-block h1{
+ font-size:clamp(38px,4vw,58px)!important;
+ line-height:1.04!important;
+ font-weight:700!important;
+ letter-spacing:-.06em!important;
+ background:linear-gradient(112deg,#effffb 0%,#a5e9df 48%,#62c9c1 100%);
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent!important;
+ text-shadow:0 8px 35px rgba(51,174,169,.12);
+}
+.banner-copy h2{
+ font-size:clamp(32px,3vw,46px)!important;
+ line-height:1.12!important;
+ font-weight:700!important;
+ letter-spacing:-.055em!important;
+}
+.section-title-row h2,.quick-access-heading h2,
+.overview-lower h2{
+ font-size:clamp(23px,2.15vw,31px)!important;
+ line-height:1.16!important;
+ letter-spacing:-.045em!important;
+}
+.project-preview h3,.card h3,.project-list-card h3,
+.report-card h3,.repository-card h3{
+ font-size:clamp(17px,1.45vw,21px)!important;
+ line-height:1.25!important;
+ font-weight:700!important;
+ letter-spacing:-.035em!important;
+}
+.stats-row .stat-card strong,.stat-card strong{
+ font-family:var(--font-display)!important;
+ font-size:clamp(30px,2.6vw,40px)!important;
+ font-weight:700!important;letter-spacing:-.055em!important;
+}
+.eyebrow,.banner-kicker,.nav-caption,.nav-group-label,
+.quick-access-note,.mode-pill,.status-pill,.project-status{
+ font-family:var(--font-display)!important;
+ font-size:11px!important;
+ font-weight:700!important;
+ letter-spacing:.14em!important;
+ text-transform:uppercase!important;
+}
+.nav-caption,.nav-group-label{font-size:10px!important;letter-spacing:.19em!important}
+.welcome-block .eyebrow,.page-heading .eyebrow{
+ font-size:12px!important;letter-spacing:.2em!important;
+ margin-bottom:10px!important;
+}
+.banner-kicker{font-size:11px!important;letter-spacing:.18em!important}
+.quick-access-copy b,.project-preview b,.account-copy b,
+.workspace-tag b,.nav-link span{
+ font-family:var(--font-display)!important;
+ font-weight:650!important;
+ letter-spacing:-.02em!important;
+}
+.quick-access-copy b{font-size:13px!important}
+.quick-access-copy small,.project-preview p,.welcome-block p,
+.page-heading p,.stat-card small{
+ font-family:var(--font-body)!important;
+ font-size:12px!important;line-height:1.65!important;
+ letter-spacing:-.005em!important;
+}
+.nav-link{font-size:13px!important;font-weight:650!important}
+.sidebar .workspace-tag b{font-size:16px!important}
+.sidebar .workspace-tag small{font-size:12px!important}
+.topbar .breadcrumbs{font-family:var(--font-display)!important;font-size:13px!important}
+input,textarea,select,.search-box,.command-input{
+ font-family:var(--font-body)!important;font-size:13px!important;
+}
+button,.coral-button,.primary-button,.button-primary{
+ font-family:var(--font-display)!important;font-weight:650!important;
+ letter-spacing:-.015em!important;
+}
+@media(max-width:760px){
+ .page-heading h1,.welcome-block h1{font-size:clamp(32px,8vw,42px)!important}
+ .banner-copy h2{font-size:clamp(26px,6.5vw,34px)!important}
+ .section-title-row h2,.quick-access-heading h2,.overview-lower h2{font-size:23px!important}
+ .project-preview h3,.card h3{font-size:18px!important}
+ .eyebrow,.banner-kicker{font-size:10px!important}
+}
