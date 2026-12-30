@@ -1134,6 +1134,7 @@ function OverviewPage({ user, isMock, projects, reports, risks, onPage, githubSt
       </section>
       <section className="overview-feature-grid">
       <section className="overview-banner">
+        <div className="banner-glitter-field" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <i key={i} />)}</div>
         <div className="banner-copy">
           <span className="banner-kicker">THE INTELLIGENCE THAT REMAINS</span>
           <h2>When people move on,<br /><em>knowledge moves forward.</em></h2>
