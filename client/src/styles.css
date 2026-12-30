@@ -2161,3 +2161,181 @@ a:hover{color:#c0ffdc!important}
  .app-frame{display:block!important}
  .sidebar{width:min(270px,88vw)!important;min-width:min(270px,88vw)!important;max-width:88vw!important}
 }
+
+
+/* FULL DEEP TEAL THEME — sampled from the user's colour reference */
+:root{
+ color-scheme:dark!important;
+ --bg:#041e22!important;
+ --bg-deep:#021619!important;
+ --surface:#06282d!important;
+ --surface-soft:#08343a!important;
+ --line:rgba(71,173,177,.17)!important;
+ --teal:#167f83!important;
+ --teal-bright:#43c2c0!important;
+ --teal-deep:#07565c!important;
+ --teal-soft:#0b3b40!important;
+ --coral:#43b9b8!important;
+ --coral-hover:#70d4d0!important;
+ --offwhite:#e8f6f4!important;
+ --muted:#91b5b5!important;
+ --muted-dark:#668c8e!important;
+ --success:#55c7b8!important;
+ --warning:#c5c98b!important;
+ --glass-border:rgba(92,183,184,.18)!important;
+ --glass-highlight:rgba(175,239,232,.045)!important;
+ --premium-cyan:rgba(30,157,162,.13)!important;
+ --premium-violet:rgba(16,112,119,.1)!important;
+}
+html,body,#root{
+ background:#031b1f!important;
+ color:#e8f6f4!important;
+}
+body{
+ background:
+ radial-gradient(ellipse at 30% 8%,rgba(13,91,99,.42),transparent 42%),
+ radial-gradient(ellipse at 88% 78%,rgba(7,61,67,.32),transparent 42%),
+ linear-gradient(135deg,#041f23 0%,#03191d 54%,#041e22 100%)!important;
+ color:#e8f6f4!important;
+}
+.app-frame,.main-area,.page-shell,.workspace-shell,.content-shell{
+ background:transparent!important;color:#e8f6f4!important;
+}
+.main-area{
+ background-image:
+ linear-gradient(rgba(85,164,165,.045) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(85,164,165,.045) 1px,transparent 1px)!important;
+ background-size:34px 34px!important;
+}
+.sidebar,.topbar,.mobile-sidebar,.command-palette,.profile-menu,
+.notification-panel,.modal,.dropdown-menu,.tour-card,.bot-panel,
+.nexora-bot-panel{
+ color:#e8f6f4!important;
+ background:linear-gradient(160deg,rgba(5,39,44,.98),rgba(2,23,27,.99))!important;
+ border-color:rgba(85,170,173,.2)!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px rgba(180,238,233,.025)!important;
+ backdrop-filter:blur(22px)!important;
+}
+.sidebar{
+ width:360px!important;min-width:360px!important;
+ background:linear-gradient(180deg,#062b30 0%,#041f24 58%,#03191d 100%)!important;
+ border-right:1px solid rgba(87,177,180,.22)!important;
+}
+.app-frame{grid-template-columns:360px minmax(0,1fr)!important}
+.topbar{
+ background:rgba(4,30,34,.92)!important;
+ border-bottom:1px solid rgba(86,174,177,.18)!important;
+}
+.brand-symbol,.teal-icon,.quick-access-icon,.stat-icon,
+.sidebar .workspace-avatar,.sidebar .account-avatar{
+ color:#dff9f5!important;
+ background:linear-gradient(145deg,#16878a,#07545b 65%,#063c44)!important;
+ border:1px solid rgba(112,215,210,.3)!important;
+ box-shadow:0 0 18px rgba(31,145,149,.12)!important;
+}
+.sidebar .workspace-tag,.sidebar .account-strip{
+ background:linear-gradient(120deg,#0a4148 0%,#07343b 54%,#052a31 100%)!important;
+ background-color:#07343b!important;
+ border:1px solid rgba(88,184,185,.34)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.2),0 0 18px rgba(27,128,133,.09),inset 0 1px rgba(174,238,233,.07)!important;
+ color:#e8f6f4!important;
+}
+.sidebar .workspace-tag b,.sidebar .account-copy b{color:#edf9f7!important}
+.sidebar .workspace-tag small,.sidebar .account-copy small{color:#a9cdcc!important}
+.nav-link,.sidebar a,.sidebar button{color:#a5c4c3!important}
+.nav-link:hover,.sidebar a:hover,.sidebar button:hover{
+ color:#e9f8f6!important;background:rgba(38,145,149,.13)!important;
+}
+.nav-link.active,.sidebar .active{
+ color:#eafffc!important;
+ background:linear-gradient(100deg,rgba(25,139,142,.27),rgba(7,70,76,.16))!important;
+ border:1px solid rgba(83,190,188,.3)!important;
+ box-shadow:inset 3px 0 #55c9c5,0 0 22px rgba(31,145,149,.1)!important;
+}
+.nav-link.active svg,.nav-link:hover svg{color:#65d3ce!important}
+.nav-caption,.nav-group-label{color:#719b9b!important}
+.welcome-block h1,.page-heading h1,.section-title-row h2,
+.overview-lower h2,.project-preview h3,.form-panel h3,.card h3{
+ color:#eaf8f6!important;
+}
+.eyebrow,.banner-kicker{color:#6bcac5!important}
+.welcome-block p,.page-heading p,.project-preview p,.muted,.subtle-text{
+ color:#9ab9b8!important;
+}
+.overview-banner,.knowledge-radar-card,.stats-row>*,.quick-access-section,
+.quick-access-card,.project-preview,.next-step-strip,.form-panel,
+.project-list-card,.report-card,.repository-card,.source-card,
+.intelligence-card,.chat-panel,.settings-card,.empty-state,
+.metric-card,.content-card,.panel,.surface-card,.stat-card{
+ color:#e6f5f3!important;
+ background:linear-gradient(145deg,rgba(8,51,57,.97),rgba(4,31,36,.98))!important;
+ border:1px solid rgba(86,173,176,.2)!important;
+ box-shadow:0 14px 38px rgba(0,0,0,.18),inset 0 1px rgba(192,245,240,.025)!important;
+}
+.overview-banner{
+ background:
+ radial-gradient(ellipse at 78% 50%,rgba(17,112,119,.3),transparent 43%),
+ linear-gradient(120deg,#0a3a40,#06282e 78%)!important;
+ border-color:rgba(91,190,190,.32)!important;
+}
+.knowledge-radar-card{
+ background:radial-gradient(ellipse at 50% 45%,rgba(15,104,110,.24),transparent 60%),linear-gradient(145deg,#0a3a40,#041f25)!important;
+}
+.stats-row>*:nth-child(1),.stats-row>*:nth-child(2),.stats-row>*:nth-child(3){
+ background:linear-gradient(135deg,#0a3b41 0%,#072f35 55%,#05262c 100%)!important;
+ border-color:rgba(83,174,177,.25)!important;
+}
+.quick-access-card{
+ background:linear-gradient(145deg,rgba(9,57,62,.96),rgba(4,32,37,.98))!important;
+}
+.quick-access-card:hover,.project-preview:hover,.project-list-card:hover,.report-card:hover{
+ border-color:rgba(93,200,197,.42)!important;
+ box-shadow:0 16px 38px rgba(0,0,0,.23),0 0 22px rgba(28,139,143,.1)!important;
+}
+.radar-scope{border-color:rgba(88,200,194,.6)!important}
+.radar-scope:before,.radar-scope:after{border-color:rgba(88,200,194,.2)!important}
+.radar-sweep{background:conic-gradient(from 0deg,transparent 0 72%,rgba(49,192,190,.02) 76%,rgba(49,192,190,.35) 99%,transparent)!important}
+.radar-point{background:#4bc9c1!important;border-color:#b2f2e9!important;box-shadow:0 0 0 5px rgba(59,184,180,.12),0 0 15px #2ba6a6!important}
+.coral-button,.primary-button,.button-primary,.submit-button{
+ color:#031e22!important;
+ background:linear-gradient(115deg,#72d8ce,#2ca9a6 58%,#167b82)!important;
+ border:1px solid rgba(164,239,229,.42)!important;
+ box-shadow:0 8px 24px rgba(18,132,136,.2),inset 0 1px rgba(255,255,255,.3)!important;
+}
+.coral-button:hover,.primary-button:hover,.button-primary:hover,.submit-button:hover{
+ background:linear-gradient(115deg,#91e6dc,#49bfba 58%,#218f94)!important;
+ box-shadow:0 10px 30px rgba(18,132,136,.28)!important;
+}
+input,textarea,select,.search-box,.command-input{
+ color:#e8f6f4!important;background:rgba(2,23,27,.8)!important;
+ border:1px solid rgba(91,173,175,.22)!important;
+}
+input::placeholder,textarea::placeholder{color:#719798!important}
+input:focus,textarea:focus,select:focus{
+ outline:none!important;border-color:rgba(92,202,197,.62)!important;
+ box-shadow:0 0 0 3px rgba(48,159,160,.1)!important;
+}
+a{color:#74cfca!important} a:hover{color:#b0eee6!important}
+.project-status,.status-pill,.badge,.tag,.chip{
+ color:#9ce2d9!important;background:rgba(24,126,128,.15)!important;
+ border:1px solid rgba(91,185,183,.22)!important;
+}
+table th{color:#a6d2ce!important;background:rgba(15,79,84,.24)!important}
+table td{border-color:rgba(91,173,175,.12)!important;color:#d7eeeb!important}
+hr,.divider{border-color:rgba(91,173,175,.14)!important}
+.bot-avatar,.nexora-bot-panel .bot-avatar{
+ background:linear-gradient(135deg,#65d4cb,#126e77)!important;
+ color:#031e22!important;box-shadow:0 0 18px rgba(47,169,168,.2)!important;
+}
+::-webkit-scrollbar-track{background:#03191d!important}
+::-webkit-scrollbar-thumb{background:#14545a!important}
+::-webkit-scrollbar-thumb:hover{background:#217d80!important}
+::selection{background:rgba(54,167,164,.3);color:#fff}
+@media(max-width:1100px){
+ .app-frame{grid-template-columns:1fr!important}
+ .sidebar{width:360px!important;min-width:360px!important}
+}
+@media(max-width:760px){
+ .app-frame{display:block!important}
+ .sidebar{width:min(270px,88vw)!important;min-width:min(270px,88vw)!important;max-width:88vw!important}
+}
