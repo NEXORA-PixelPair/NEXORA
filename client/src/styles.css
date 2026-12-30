@@ -3240,3 +3240,73 @@ button,.coral-button,.primary-button,.button-primary{
  .overview-banner .banner-copy{max-width:100%!important}
  .overview-banner .banner-graphic{left:50%!important;top:76%!important;width:100%!important;height:55%!important;transform:translate(-50%,-50%)!important}
 }
+
+
+/* LUXURY COSMIC STARDUST — ambient background layer */
+.ambient-effects{z-index:0!important;isolation:isolate!important}
+.ambient-effects:before{
+ inset:-32%!important;opacity:.9!important;filter:blur(26px)!important;
+ background:
+  radial-gradient(ellipse at 17% 26%,rgba(35,255,199,.2),transparent 28%),
+  radial-gradient(ellipse at 78% 20%,rgba(25,181,164,.19),transparent 31%),
+  radial-gradient(ellipse at 73% 77%,rgba(255,195,91,.11),transparent 27%),
+  radial-gradient(ellipse at 35% 86%,rgba(38,221,178,.13),transparent 30%),
+  radial-gradient(ellipse at 48% 48%,rgba(98,255,225,.075),transparent 42%)!important;
+ animation:auroraDrift 19s ease-in-out infinite alternate,nexoraAuroraBreath 9s ease-in-out infinite alternate!important;
+}
+@keyframes nexoraAuroraBreath{from{filter:blur(30px) brightness(.8) saturate(110%)}to{filter:blur(42px) brightness(1.35) saturate(155%)}}
+.cosmic-dust{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cosmic-dust i{
+ position:absolute!important;left:var(--dust-x)!important;top:var(--dust-y)!important;
+ width:var(--dust-size)!important;height:var(--dust-size)!important;border-radius:50%!important;
+ opacity:0!important;pointer-events:none!important;
+ background:#c8fff1!important;
+ box-shadow:0 0 4px 1px rgba(173,255,231,.9),0 0 10px 2px rgba(60,255,211,.55),0 0 18px 3px rgba(255,214,143,.2)!important;
+ animation:cosmicDustTwinkle var(--dust-duration) ease-in-out var(--dust-delay) infinite!important;
+}
+.cosmic-dust i:nth-child(7n+1){background:#ffe3a3!important;box-shadow:0 0 5px 1px #ffe5a5,0 0 13px 3px rgba(255,192,92,.55)!important}
+.cosmic-dust i:nth-child(7n+2){background:#76ffe0!important}
+.cosmic-dust i:nth-child(7n+3){width:3px!important;height:3px!important;box-shadow:0 0 7px 3px rgba(255,255,255,.8),0 0 20px 5px rgba(124,255,231,.55)!important}
+.cosmic-dust i:nth-child(11n){filter:blur(.7px)!important}
+@keyframes cosmicDustTwinkle{
+ 0%,100%{opacity:.08;transform:translate3d(0,0,0) scale(.45)}
+ 18%{opacity:.9}
+ 42%{opacity:.22;transform:translate3d(var(--dust-drift),-10px,0) scale(1.15)}
+ 68%{opacity:.78;transform:translate3d(calc(var(--dust-drift)*-.55),12px,0) scale(.7)}
+}
+.stardust-trail{
+ position:absolute;display:block;pointer-events:none;width:44vw;height:1px;opacity:0;
+ background:linear-gradient(90deg,transparent,rgba(71,255,218,.05),rgba(151,255,224,.75),rgba(255,220,151,.55),transparent);
+ filter:drop-shadow(0 0 7px rgba(78,255,218,.8)) drop-shadow(0 0 17px rgba(255,211,133,.28));
+ transform:rotate(-24deg);animation:stardustSweep 13s ease-in-out infinite;
+}
+.trail-one{top:28%;left:38%;animation-delay:-2s}
+.trail-two{top:66%;left:54%;width:36vw;transform:rotate(18deg);animation-delay:-7s}
+.trail-three{top:82%;left:8%;width:29vw;transform:rotate(-12deg);animation-delay:-10s}
+@keyframes stardustSweep{
+ 0%,12%,100%{opacity:0;translate:-12vw -4vh}
+ 18%{opacity:.65}
+ 34%{opacity:0;translate:22vw 7vh}
+}
+.shooting-star{
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),rgba(130,255,223,.95),rgba(255,216,147,.8),transparent)!important;
+ filter:drop-shadow(0 0 7px rgba(119,255,228,.95)) drop-shadow(0 0 14px rgba(255,220,151,.45))!important;
+}
+.app-frame:before{
+ opacity:.28!important;
+ background-image:
+  radial-gradient(circle,rgba(255,232,179,.92) 0 1px,transparent 1.7px),
+  radial-gradient(circle,rgba(125,255,223,.8) 0 .8px,transparent 1.5px),
+  linear-gradient(rgba(103,239,215,.1) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(103,239,215,.1) 1px,transparent 1px)!important;
+ background-size:113px 113px,79px 79px,54px 54px,54px 54px!important;
+ animation:nexoraStarDrift 42s linear infinite!important;
+}
+.overview-banner .banner-glitter-field{z-index:3!important;opacity:.95!important}
+.overview-banner .banner-glitter-field i{box-shadow:0 0 6px 2px rgba(183,255,236,.95),0 0 16px 5px rgba(62,255,210,.62),0 0 26px 5px rgba(255,218,151,.28)!important}
+.overview-banner .crystal-particles i{box-shadow:0 0 9px 3px rgba(153,255,223,.9),0 0 22px 5px rgba(59,255,203,.6)!important}
+.overview-banner .graphic-core.crystal-core{filter:drop-shadow(0 0 25px rgba(117,255,223,.9)) drop-shadow(0 0 52px rgba(46,255,202,.55))!important}
+@media(prefers-reduced-motion:reduce){
+ .cosmic-dust i,.stardust-trail{animation:none!important}
+ .cosmic-dust i{opacity:.28!important}
+}
