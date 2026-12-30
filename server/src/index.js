@@ -630,13 +630,39 @@ app.patch('/api/reports/:id/approve', auth, async (req, res) => {
 });
 app.get('/api/sources', auth, async (req, res) => res.json(await listOwned('sources', req.ownerId)));
 app.post('/api/sources', auth, async (req, res) => {
-  const { name, content, type = 'Project document', sourceUrl = '' } = req.body || {};
-  if (!name || !String(content || '').trim()) return res.status(400).json({ message: 'Source name and content are required.' });
-  const allowedTypes = ['Project document', 'Task board', 'Meeting notes', 'Text note'];
-  if (!allowedTypes.includes(type)) return res.status(400).json({ message: 'Choose a supported source type.' });
-  const safeContent = redactPotentialSecrets(String(content)).slice(0, 50000);
-  const source = await insertOwned('sources', req.ownerId, { name: String(name).slice(0, 160), content: safeContent, summary: safeContent.slice(0, 240), type, sourceUrl: String(sourceUrl || '').slice(0, 1000) });
-  await createNotification(req.ownerId, { title: 'Knowledge source added', message: 'New source ' + source.name + ' was saved to project intelligence.', type: 'project_activity' }); res.status(201).json(source);
+  try {
+    const { name, content, type = 'Project document', sourceUrl = '' } = req.body || {};
+    if (!name || !String(content || '').trim()) return res.status(400).json({ message: 'Source name and content are required.' });
+    const allowedTypes = ['Project document', 'Task board', 'Meeting notes', 'Text note'];
+    if (!allowedTypes.includes(type)) return res.status(400).json({ message: 'Choose a supported source type.' });
+
+    const projectId = String(req.body?.projectId || '').trim();
+    let linkedProjectId = null;
+    if (projectId) {
+      const project = await findOwned('projects', projectId, req.ownerId);
+      if (!project) return res.status(404).json({ message: 'The selected project was not found in this account.' });
+      linkedProjectId = String(project._id);
+    }
+
+    const safeContent = redactPotentialSecrets(String(content)).slice(0, 50000);
+    const source = await insertOwned('sources', req.ownerId, {
+      name: String(name).trim().slice(0, 160),
+      content: safeContent,
+      summary: safeContent.slice(0, 240),
+      type,
+      projectId: linkedProjectId,
+      sourceUrl: String(sourceUrl || '').slice(0, 1000)
+    });
+    await createNotification(req.ownerId, {
+      title: 'Knowledge source added',
+      message: 'New source ' + source.name + ' was saved to project intelligence.',
+      type: 'project_activity'
+    });
+    res.status(201).json(source);
+  } catch (error) {
+    console.error('Could not save project knowledge source:', error.message);
+    res.status(500).json({ message: 'Could not save this knowledge source. Please try again.' });
+  }
 });
 
 app.post('/api/ai/analyze', auth, async (req, res) => {
