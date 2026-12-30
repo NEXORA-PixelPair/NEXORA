@@ -972,7 +972,7 @@ function GoogleMark() {
   return <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" transform="scale(.83) translate(5 5)" /><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.47-4.74 7.16l7.65 5.94c4.46-4.12 7.16-10.2 7.16-17.57z" transform="scale(.83) translate(5 5)" /><path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1-.76-4.59c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.89.94 7.57 2.56 10.78l7.97-6.19z" transform="scale(.83) translate(5 5)" /><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.88l-7.65-5.94c-2.13 1.43-4.86 2.28-8.25 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" transform="scale(.83) translate(5 5)" /></svg>;
 }
 function PageHeading({ kicker, title, description, action }) { return <div className="page-heading"><div><div className="eyebrow">{kicker}</div><h1>{title}</h1><p>{description}</p></div>{action}</div>; }
-function StatCard({ icon: Icon, label, value, detail, accent = false }) { return <div className={`stat-card ${accent ? 'accent-card' : ''}`}><div className="stat-icon"><Icon size={20} /></div><span>{label}</span><strong>{value}</strong><small>{detail}</small></div>; }
+function StatCard({ icon: Icon, label, value, detail, accent = false }) { return <div className={`stat-card ${accent ? 'accent-card' : ''}`}><div className="stat-icon"><Icon size={20} /></div><span>{label}</span><strong>{value}</strong><small>{detail}</small><div className={`stat-art stat-art-${accent ? 'signals' : label === 'PROJECTS' ? 'projects' : 'reports'}`} aria-hidden="true">{label === 'PROJECTS' ? <svg viewBox="0 0 120 100"><path d="M60 50 30 32 30 68 60 86 90 68 90 32Z M60 50 60 14 90 32 M60 50 30 32 60 14 M60 50 90 32 M60 50 60 86" /><g><circle cx="60" cy="14" r="5"/><circle cx="30" cy="32" r="5"/><circle cx="90" cy="32" r="5"/><circle cx="30" cy="68" r="5"/><circle cx="90" cy="68" r="5"/><circle cx="60" cy="86" r="5"/><circle cx="60" cy="50" r="9"/></g></svg> : label === 'PASS-ON REPORTS' ? <svg viewBox="0 0 120 100"><path d="M22 25h42l13 13v43H22z M35 15h42l13 13v43H35z M48 6h42l13 13v43H48z" /><path d="M58 31h25M58 40h28M45 48h27M45 57h27" /></svg> : <svg viewBox="0 0 150 80"><path d="M3 42h25l10-5 10 8 11-34 12 60 12-48 12 32 10-13h42" /></svg>}</div></div>; }
 function EmptyState({ icon: Icon = CircleHelp, title, description, action }) { return <div className="empty-state"><div className="empty-icon"><Icon size={24} /></div><h3>{title}</h3><p>{description}</p>{action}</div>; }
 
 function NotificationsPage({ notifications, requests, userId, form, setForm, onSend, onRead, onReadAll, onRespond, onComplete, busy, isMock, soundEnabled, onSoundToggle }) {
@@ -1109,6 +1109,7 @@ function OverviewPage({ user, isMock, projects, reports, risks, onPage, githubSt
         <h1>{isMock ? 'Explore the workspace.' : `Good to have you back, ${user?.name?.split(' ')[0] || 'there'}.`}</h1>
         <p>Start with one project. NEXORA will help preserve the context that keeps it moving.</p>
       </section>
+      <section className="overview-feature-grid">
       <section className="overview-banner">
         <div className="banner-copy">
           <span className="banner-kicker">THE INTELLIGENCE THAT REMAINS</span>
@@ -1118,9 +1119,32 @@ function OverviewPage({ user, isMock, projects, reports, risks, onPage, githubSt
         </div>
         <div className="banner-graphic">
           <div className="graphic-ring ring-1" /><div className="graphic-ring ring-2" />
-          <div className="graphic-core"><img src="/brand/nexora-mark.png" alt="NEXORA" /></div>
+          <div className="graphic-core crystal-core" aria-hidden="true">
+            <svg className="crystal-svg" viewBox="0 0 180 220" role="img" aria-label="Glowing knowledge crystal">
+              <defs>
+                <linearGradient id="crystalLeft" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d8fff0"/><stop offset="1" stopColor="#22c98d"/></linearGradient>
+                <linearGradient id="crystalRight" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#9dffda"/><stop offset="1" stopColor="#07865f"/></linearGradient>
+                <filter id="crystalGlow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path d="M90 8 151 76 91 210 29 76Z" fill="url(#crystalLeft)" opacity=".92" filter="url(#crystalGlow)"/>
+              <path d="M90 8 90 210 29 76Z" fill="#baffdf" opacity=".34"/>
+              <path d="M90 8 151 76 90 103Z" fill="#e0fff1" opacity=".68"/>
+              <path d="M90 103 151 76 91 210Z" fill="url(#crystalRight)" opacity=".9"/>
+              <path d="M90 8 29 76 90 103 151 76Z" fill="none" stroke="#d9fff0" strokeWidth="1.5" opacity=".8"/>
+              <path d="M29 76 90 103 151 76M90 103V210" fill="none" stroke="#e0fff1" strokeWidth="1.2" opacity=".7"/>
+            </svg>
+          </div>
+          <div className="crystal-particles" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>
           <div className="graphic-chip chip-1"><Code2 /></div><div className="graphic-chip chip-2"><Users /></div><div className="graphic-chip chip-3"><FileText /></div>
         </div>
+      </section>
+      <aside className="knowledge-radar-card" aria-label="Knowledge radar visualization">
+        <div className="radar-heading"><span>KNOWLEDGE RADAR</span><i>LIVE</i></div>
+        <div className="radar-scope"><div className="radar-sweep" /><span className="radar-crosshair" />
+          <i className="radar-point point-a" /><i className="radar-point point-b" /><i className="radar-point point-c" /><i className="radar-point point-d" /><i className="radar-point point-e" />
+        </div>
+        <div className="radar-foot"><span><i /> Signals mapped</span><b>{risks.length} active</b></div>
+      </aside>
       </section>
       <section className="stats-row">
         <StatCard icon={FolderKanban} label="PROJECTS" value={projects.length} detail="In this account" />
