@@ -2511,3 +2511,54 @@ button:active,a:active,[role=button]:active{transform:scale(.975)!important}
 @media(prefers-reduced-motion:reduce){
  .app-frame:after{animation:none!important;transition:none!important}
 }
+
+
+/* SPARKLING COMET — no arrow, only a soft luminous point and live particle trail */
+@media (hover:hover) and (pointer:fine){
+ html,body,body *{cursor:none!important}
+ .app-frame:after{
+  content:""!important;
+  position:fixed!important;z-index:10000!important;pointer-events:none!important;
+  left:var(--mouse-x,50%)!important;top:var(--mouse-y,50%)!important;
+  width:13px!important;height:13px!important;border-radius:50%!important;
+  transform:translate(-50%,-50%)!important;
+  background:radial-gradient(circle,#f4fff8 0 10%,#caffdf 18%,#64ffae 39%,rgba(43,239,142,.55) 58%,transparent 76%)!important;
+  box-shadow:0 0 7px 3px rgba(142,255,190,.75),0 0 18px 7px rgba(51,241,143,.38),0 0 34px 12px rgba(23,183,111,.16)!important;
+  filter:none!important;mix-blend-mode:screen!important;opacity:1!important;
+  animation:cometHeadGlow 1.15s ease-in-out infinite!important;
+  transition:left .055s linear,top .055s linear!important;
+ }
+ .app-frame:before{pointer-events:none!important}
+ .nexora-cursor-spark{
+  position:fixed;z-index:9999;pointer-events:none;
+  width:var(--spark-size,4px);height:var(--spark-size,4px);
+  border-radius:50%;
+  background:#caffdf;
+  box-shadow:0 0 5px 2px rgba(116,255,177,.8),0 0 13px 4px rgba(36,220,126,.38);
+  transform:translate(-50%,-50%) scale(1);
+  animation:cometSparkFly .68s cubic-bezier(.12,.7,.25,1) forwards;
+ }
+ .nexora-cursor-spark:before,.nexora-cursor-spark:after{
+  content:"";position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:rgba(190,255,216,.95);
+ }
+ .nexora-cursor-spark:before{width:1px;height:12px;box-shadow:0 0 5px #72ffad}
+ .nexora-cursor-spark:after{width:12px;height:1px;box-shadow:0 0 5px #72ffad}
+}
+@keyframes cometSparkFly{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+ 14%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--spark-drift-x,0px)),calc(-50% + var(--spark-drift-y,-18px))) scale(.05)}
+}
+@keyframes cometHeadGlow{
+ 0%,100%{box-shadow:0 0 6px 2px rgba(142,255,190,.65),0 0 15px 6px rgba(51,241,143,.3),0 0 28px 10px rgba(23,183,111,.12)}
+ 50%{box-shadow:0 0 9px 4px rgba(190,255,213,.9),0 0 23px 9px rgba(51,241,143,.5),0 0 42px 15px rgba(23,183,111,.2)}
+}
+@media (hover:none),(pointer:coarse){
+ .nexora-cursor-spark{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .nexora-cursor-spark{animation:none!important;display:none!important}
+ .app-frame:after{animation:none!important}
+}
