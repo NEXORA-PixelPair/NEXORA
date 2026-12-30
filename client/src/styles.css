@@ -1759,3 +1759,36 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible,input:focus-vis
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Dashboard quick access — compact, scannable and keyboard-friendly */
+.quick-access-section{margin:30px 0 32px}
+.quick-access-heading{margin-bottom:14px!important}
+.quick-access-heading h2,.overview-lower .section-title-row h2{margin:7px 0 0!important;font-size:clamp(20px,2vw,25px)!important;letter-spacing:-.035em!important;color:#edf4ef!important}
+.quick-access-note{display:inline-flex;align-items:center;gap:8px;color:#9eb5ab;font-size:11px;font-weight:650;white-space:nowrap;padding:8px 11px;border:1px solid rgba(177,211,201,.12);border-radius:999px;background:rgba(255,255,255,.025)}
+.quick-access-note .live-dot{width:7px;height:7px;border-radius:50%;background:#56c9ae;box-shadow:0 0 0 4px rgba(86,201,174,.1)}
+.quick-access-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick-access-card{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) auto 16px;align-items:center;gap:12px;min-height:88px;padding:15px 16px;text-align:left;color:var(--offwhite);border:1px solid rgba(177,211,201,.13);border-radius:15px;background:linear-gradient(145deg,rgba(18,43,43,.82),rgba(10,28,30,.92));box-shadow:0 9px 24px rgba(0,0,0,.1);transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.quick-access-card:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(75,208,189,.055),transparent 58%);opacity:0;transition:opacity .2s ease;pointer-events:none}
+.quick-access-card:hover{transform:translateY(-3px);border-color:rgba(75,208,189,.32);background:linear-gradient(145deg,rgba(21,54,52,.9),rgba(12,31,32,.96));box-shadow:0 15px 32px rgba(0,0,0,.17)}
+.quick-access-card:hover:before{opacity:1}
+.quick-access-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#7ad9c9;background:rgba(75,208,189,.1);border:1px solid rgba(75,208,189,.12)}
+.quick-access-copy{display:grid;gap:5px;min-width:0}
+.quick-access-copy b{font-size:12px;letter-spacing:-.01em;color:#edf4ef}
+.quick-access-copy small{font-size:10px;line-height:1.45;color:#91a79e}
+.quick-access-count{font-size:17px;font-weight:750;color:#dcebe3;font-variant-numeric:tabular-nums}
+.quick-access-arrow{color:#78958b;transition:transform .2s ease,color .2s ease}
+.quick-access-card:hover .quick-access-arrow{transform:translate(2px,-2px);color:#79d9c9}
+.overview-lower{margin-top:34px}
+.overview-lower .section-title-row{margin-bottom:14px}
+.project-preview{padding:20px!important}
+.project-preview h3{font-size:17px!important;letter-spacing:-.025em!important}
+.project-preview p{font-size:12px!important;line-height:1.7!important;color:#9fb2aa!important}
+.project-preview>button{color:#83d7c8!important;font-weight:700!important}
+.next-step-strip{margin-top:18px!important;border-radius:17px!important;padding:21px 23px!important;background:linear-gradient(105deg,rgba(19,54,51,.88),rgba(18,34,42,.92))!important;border:1px solid rgba(75,208,189,.15)!important}
+.next-step-strip h3{font-size:16px!important;letter-spacing:-.02em!important}
+.next-step-strip p{font-size:12px!important;line-height:1.7!important;color:#a4b7ae!important}
+@media(max-width:1050px){.quick-access-grid{grid-template-columns:1fr}.quick-access-card{min-height:76px}}
+@media(max-width:760px){.quick-access-section{margin:25px 0}.quick-access-heading{align-items:flex-start!important}.quick-access-note{font-size:10px}.quick-access-card{min-height:72px;padding:12px 13px}.next-step-strip{padding:18px!important}}
+@media(max-width:430px){.quick-access-heading{gap:10px!important}.quick-access-note{padding:7px 9px;font-size:9px}.quick-access-card{grid-template-columns:38px minmax(0,1fr) auto 14px;gap:9px}.quick-access-icon{width:38px;height:38px}.quick-access-copy b{font-size:11px}.quick-access-copy small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.quick-access-card,.quick-access-card:before,.quick-access-arrow{transition:none!important}.quick-access-card:hover{transform:none!important}}
