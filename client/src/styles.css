@@ -3310,3 +3310,70 @@ button,.coral-button,.primary-button,.button-primary{
  .cosmic-dust i,.stardust-trail{animation:none!important}
  .cosmic-dust i{opacity:.28!important}
 }
+
+
+/* EXTRA MOTION PASS — animated glints, card shimmer and crystal energy */
+.trail-four{top:43%;left:4%;width:38vw;transform:rotate(12deg);animation-delay:-4.5s;animation-duration:10s}
+.trail-five{top:12%;left:56%;width:32vw;transform:rotate(-34deg);animation-delay:-8s;animation-duration:15s}
+.cosmic-dust i:nth-child(13n){animation-name:cosmicDustTwinkle,cosmicDustOrbit!important;animation-duration:var(--dust-duration),18s!important;animation-delay:var(--dust-delay),-4s!important}
+@keyframes cosmicDustOrbit{0%{margin-left:0;margin-top:0}50%{margin-left:18px;margin-top:-14px}100%{margin-left:0;margin-top:0}}
+/* Fine diamond-shaped starbursts scattered over the canvas */
+.cosmic-dust i:nth-child(17n)::before,.cosmic-dust i:nth-child(19n)::after{
+ content:"";position:absolute;left:50%;top:50%;width:1px;height:15px;
+ background:linear-gradient(transparent,rgba(255,255,255,.95),transparent);
+ transform:translate(-50%,-50%);filter:drop-shadow(0 0 4px #bffff0);
+}
+.cosmic-dust i:nth-child(19n)::after{transform:translate(-50%,-50%) rotate(90deg)}
+.welcome-block h1{position:relative;animation:headlineBreath 6s ease-in-out infinite alternate!important}
+@keyframes headlineBreath{from{filter:drop-shadow(0 0 10px rgba(94,255,218,.12))}to{filter:drop-shadow(0 0 25px rgba(255,213,144,.25)) drop-shadow(0 0 34px rgba(75,255,218,.2))}}
+.banner-copy h2 em{text-shadow:0 0 12px rgba(255,215,145,.2),0 0 28px rgba(79,255,214,.2)!important}
+.overview-banner:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:4;border-radius:inherit;
+ background:linear-gradient(112deg,transparent 15%,rgba(193,255,237,.035) 38%,rgba(255,226,169,.15) 49%,rgba(110,255,220,.07) 52%,transparent 72%);
+ background-size:240% 100%;animation:panelGlint 8s ease-in-out infinite;
+}
+@keyframes panelGlint{0%,12%{background-position:140% 0;opacity:0}25%{opacity:1}55%,100%{background-position:-90% 0;opacity:0}}
+.stats-row>* ,.knowledge-radar-card,.quick-access-card,.project-preview{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+.stats-row>*:before,.knowledge-radar-card:before,.quick-access-card:before,.project-preview:before{
+ content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(118deg,transparent 20%,rgba(146,255,226,.12) 43%,rgba(255,224,164,.19) 50%,transparent 66%);
+ background-size:230% 100%;animation:cardShimmer 11s ease-in-out infinite;
+}
+.stats-row>*:nth-child(2):before,.quick-access-card:nth-child(2):before{animation-delay:-3.2s}
+.stats-row>*:nth-child(3):before,.quick-access-card:nth-child(3):before{animation-delay:-6.1s}
+@keyframes cardShimmer{0%,15%{background-position:150% 0;opacity:0}30%{opacity:1}65%,100%{background-position:-100% 0;opacity:0}}
+.stats-row>*:after{
+ content:"";position:absolute;width:90px;height:90px;right:-30px;top:-35px;border-radius:50%;
+ background:radial-gradient(circle,rgba(107,255,221,.19),transparent 68%);
+ animation:statHalo 5s ease-in-out infinite alternate;pointer-events:none;
+}
+@keyframes statHalo{from{transform:scale(.7);opacity:.35}to{transform:scale(1.45);opacity:1}}
+.stat-card strong,.stats-row strong{font-style:italic!important;text-shadow:0 0 12px rgba(110,255,220,.35),0 0 25px rgba(255,211,143,.16)!important}
+.graphic-core.crystal-core:after{
+ content:"";position:absolute;inset:-45px;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent,rgba(112,255,224,.28),transparent,rgba(255,217,146,.25),transparent);
+ filter:blur(13px);animation:crystalHaloSpin 12s linear infinite;z-index:-1;
+}
+@keyframes crystalHaloSpin{to{transform:rotate(360deg)}}
+.overview-banner .graphic-ring.ring-1{filter:drop-shadow(0 0 8px rgba(109,255,224,.8))!important}
+.overview-banner .graphic-ring.ring-2{filter:drop-shadow(0 0 9px rgba(255,221,158,.52))!important}
+.brand-row{position:relative!important}
+.brand-row:after{
+ content:"";position:absolute;left:0;right:12%;bottom:-8px;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(103,255,220,.9),rgba(255,221,159,.6),transparent);
+ background-size:200% 100%;animation:brandGlitterLine 4s linear infinite;
+}
+@keyframes brandGlitterLine{from{background-position:100% 0}to{background-position:-100% 0}}
+.coral-button,.quick-access-card,.sidebar .nav-link{
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease!important;
+}
+.coral-button:hover,.quick-access-card:hover{
+ transform:translateY(-4px)!important;
+ box-shadow:0 12px 34px rgba(58,255,211,.2),0 0 0 1px rgba(155,255,228,.22)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome-block h1,.overview-banner:after,.stats-row>*:before,.knowledge-radar-card:before,
+ .quick-access-card:before,.project-preview:before,.brand-row:after,.graphic-core.crystal-core:after{animation:none!important}
+}
