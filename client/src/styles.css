@@ -2899,3 +2899,114 @@ button,.coral-button,.primary-button,.button-primary{
 @media(prefers-reduced-motion:reduce){
  .overview-banner .banner-glitter-field i{animation:none!important;opacity:.25!important}
 }
+
+
+/* SCREENSHOT MATCH — cinematic emerald NEXORA overview */
+:root{--bg:#06191c;--panel:#082b2d;--line:rgba(91,225,207,.23);--teal:#22cbb5;--teal-bright:#6fffe3;--offwhite:#e8fff7;--muted:#a3c8bf}
+.app-frame{
+ background:
+  radial-gradient(ellipse at 53% 36%,rgba(18,150,130,.17),transparent 40%),
+  radial-gradient(ellipse at 92% 12%,rgba(34,131,143,.14),transparent 34%),
+  linear-gradient(135deg,#06191c 0%,#062326 48%,#071a22 100%)!important;
+}
+.app-frame:before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.18;
+ background-image:linear-gradient(rgba(88,224,204,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(88,224,204,.12) 1px,transparent 1px);
+ background-size:42px 42px;
+ mask-image:linear-gradient(90deg,transparent,#000 22%,#000 100%);
+}
+.sidebar{
+ width:100%!important;background:linear-gradient(180deg,rgba(3,34,36,.98),rgba(2,24,28,.99))!important;
+ border-right:1px solid rgba(83,225,204,.2)!important;
+ padding:22px 15px 18px!important;
+}
+.brand-row{padding-bottom:23px!important}
+.brand-copy strong{font-family:'Space Grotesk',sans-serif!important;font-size:24px!important;letter-spacing:-.04em!important;color:#8bffe9!important;text-shadow:0 0 18px rgba(72,255,224,.4)}
+.workspace-tag{background:linear-gradient(110deg,rgba(16,83,78,.72),rgba(5,47,51,.7))!important;border:1px solid rgba(80,231,210,.3)!important;border-radius:14px!important}
+.nav-caption{color:#6b9b91!important;letter-spacing:.16em!important}
+.nav-link{color:#c0d8d1!important;border-radius:9px!important}
+.nav-link.active{background:linear-gradient(90deg,rgba(31,207,183,.22),rgba(38,129,148,.2))!important;box-shadow:inset 2px 0 #70ffe5,0 0 18px rgba(47,220,198,.1)!important;color:#eafff9!important}
+.topbar{height:34px!important;background:rgba(2,23,28,.8)!important;border-bottom:1px solid rgba(93,220,206,.13)!important;backdrop-filter:blur(18px)!important}
+.page-container{max-width:1600px!important;padding:30px clamp(24px,4vw,54px) 70px!important}
+.welcome-block{padding:8px 0 26px!important;position:relative!important}
+.welcome-block .eyebrow{color:#8bead6!important;letter-spacing:.18em!important}
+.welcome-block h1{
+ font-family:'Space Grotesk',sans-serif!important;font-size:clamp(34px,3vw,46px)!important;
+ font-weight:700!important;letter-spacing:-.045em!important;
+ background:linear-gradient(90deg,#f6d98b 0%,#9dffe1 58%,#e6fff5 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;
+ text-shadow:0 0 25px rgba(87,255,217,.12)!important;
+}
+.welcome-block p{font-size:12px!important;color:#9dbeb5!important}
+.overview-feature-grid{
+ display:grid!important;grid-template-columns:minmax(0,2.25fr) minmax(250px,.9fr)!important;
+ align-items:stretch!important;gap:12px!important;
+}
+.overview-banner{
+ grid-column:1!important;min-height:252px!important;margin:0!important;
+ padding:32px 28px!important;border-radius:14px!important;
+ border:1px solid rgba(102,228,209,.35)!important;
+ background:
+  radial-gradient(ellipse at 72% 50%,rgba(39,223,185,.19),transparent 33%),
+  linear-gradient(115deg,rgba(7,63,62,.96),rgba(5,43,52,.97) 65%,rgba(5,35,47,.98))!important;
+ box-shadow:0 12px 36px rgba(0,0,0,.22),inset 0 1px rgba(218,255,246,.08),0 0 25px rgba(49,227,199,.06)!important;
+}
+.overview-banner:after{display:none!important}
+.overview-banner:before{opacity:.65!important;pointer-events:none!important}
+.banner-copy{max-width:55%!important;z-index:7!important}
+.banner-kicker{font-size:10px!important;letter-spacing:.16em!important;color:#91e9d6!important}
+.banner-copy h2{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(24px,2.25vw,35px)!important;line-height:1.12!important;color:#f3d78c!important;letter-spacing:-.035em!important}
+.banner-copy h2 em{background:linear-gradient(90deg,#f0d58c,#9bffe0)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.banner-copy p{font-size:11px!important;color:#b5d4ca!important;max-width:390px!important;line-height:1.55!important}
+.banner-copy .coral-button{background:linear-gradient(100deg,#55e9d1,#a8edaa)!important;color:#053333!important;border:0!important;border-radius:22px!important;box-shadow:0 0 20px rgba(74,237,205,.25)!important}
+.overview-banner .banner-graphic{right:2%!important;width:300px!important;height:260px!important}
+.overview-banner .graphic-core.crystal-core{width:124px!important;height:166px!important}
+.overview-banner .graphic-ring.ring-1{width:250px!important;height:118px!important}
+.overview-banner .graphic-ring.ring-2{width:270px!important;height:138px!important}
+.knowledge-radar-card{
+ grid-column:2!important;grid-row:1!important;min-height:252px!important;
+ margin:0!important;padding:17px!important;border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(7,54,57,.95),rgba(4,35,43,.98))!important;
+ border:1px solid rgba(91,221,207,.29)!important;
+ box-shadow:0 12px 35px rgba(0,0,0,.18),inset 0 1px rgba(220,255,247,.06)!important;
+}
+.radar-heading{font-size:10px!important;letter-spacing:.13em!important;color:#a7e6d9!important}
+.radar-scope{
+ width:min(100%,210px)!important;height:174px!important;margin:5px auto!important;
+ border-radius:50%!important;
+ background:radial-gradient(circle,rgba(64,255,214,.15) 0 2%,transparent 3% 23%,rgba(65,245,213,.18) 23.5% 24%,transparent 24.5% 42%,rgba(65,245,213,.18) 42.5% 43%,transparent 43.5% 62%,rgba(65,245,213,.2) 62.5% 63%,transparent 63.5%),radial-gradient(circle,rgba(29,214,184,.22),rgba(4,42,49,.05) 68%)!important;
+ border:1px solid rgba(81,236,211,.25)!important;
+ box-shadow:0 0 30px rgba(50,232,199,.12),inset 0 0 25px rgba(59,237,206,.1)!important;
+}
+.radar-scope:before,.radar-scope:after{content:"";position:absolute;inset:13%;border:1px solid rgba(96,255,221,.18);border-radius:50%}
+.radar-scope:after{inset:30%}
+.radar-sweep{background:conic-gradient(from 0deg,rgba(68,255,215,.42),transparent 48%)!important;animation:radarSpin 5s linear infinite!important}
+.radar-point{background:#9affdf!important;box-shadow:0 0 10px #56ffd7,0 0 20px rgba(70,255,213,.65)!important}
+.radar-foot{font-size:9px!important;color:#9bc6bc!important}
+.stats-row{margin-top:12px!important;gap:12px!important}
+.stats-row>*{
+ min-height:132px!important;padding:16px 17px!important;border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(7,56,58,.94),rgba(5,37,45,.98))!important;
+ border:1px solid rgba(90,222,207,.28)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 1px rgba(220,255,247,.06)!important;
+}
+.stat-card .stat-icon{background:rgba(68,235,207,.13)!important;color:#83ffe0!important}
+.stat-card>span{color:#a6d4c8!important}
+.stat-card strong{font-family:'Space Grotesk',sans-serif!important;color:#a5ffe6!important;font-size:32px!important}
+.stat-card small{color:#a3c6bc!important}
+.quick-access-section{margin-top:32px!important;padding:18px!important;border:1px solid rgba(85,219,203,.2)!important;border-radius:14px!important;background:rgba(5,39,44,.65)!important}
+.quick-access-heading h2,.section-title-row h2{font-family:'Space Grotesk',sans-serif!important;color:#e5fff7!important}
+.project-preview,.repo-card,.form-panel,.settings-card{background:linear-gradient(145deg,rgba(7,48,52,.92),rgba(5,32,40,.95))!important;border-color:rgba(83,213,197,.2)!important}
+@keyframes radarSpin{to{transform:rotate(360deg)}}
+@media(max-width:950px){
+ .overview-feature-grid{grid-template-columns:1fr!important}
+ .overview-banner,.knowledge-radar-card{grid-column:1!important;grid-row:auto!important}
+ .knowledge-radar-card{min-height:220px!important}
+ .overview-banner .banner-graphic{right:-3%!important;opacity:.6!important}
+}
+@media(max-width:600px){
+ .overview-banner{min-height:310px!important;padding:24px!important}
+ .banner-copy{max-width:100%!important}
+ .overview-banner .banner-graphic{top:76%!important;right:-18%!important;opacity:.28!important}
+ .stats-row{grid-template-columns:1fr!important}
+}
