@@ -1,16 +1,32 @@
-name: Backend syntax check
+name: NEXORA build checks
 
 on:
   push:
-    branches: [suhani, main]
+    branches: [nexora-redesign, suhani, main]
     paths:
+      - "client/**"
       - "server/**"
       - ".github/workflows/backend-check.yml"
   pull_request:
-    branches: [suhani]
+    branches: [main]
 
 jobs:
-  check:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm install
+      - run: npm run build
+
+  backend:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -20,6 +36,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+          cache-dependency-path: server/package-lock.json
       - run: npm install
       - run: node --check src/index.js
       - run: node --check src/store.js
